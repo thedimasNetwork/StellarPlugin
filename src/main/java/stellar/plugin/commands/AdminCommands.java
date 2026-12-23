@@ -107,24 +107,25 @@ public class AdminCommands {
             DiscordLogger.info(String.format("%s teleported to (%d, %d)", player.plainName(), x, y));
         });
 
-        commandManager.registerPlayer("anw", "[count]", "Skip waves", Rank.admin, (args, player) -> {
+        commandManager.registerPlayer("anw", "[count]", "commands.admin.waveskip.description", Rank.admin, (args, player) -> {
             int count = 1;
             if (args.length > 0) {
                 if (!Strings.canParseInt(args[0])) {
-                    player.sendMessage("[scarlet]Skip count must be a number");
+                    Bundle.bundled(player, "commands.incorrect-format.number");
                     return;
                 }
                 count = Strings.parseInt(args[0]);
             }
 
             if (count < 0) {
-                player.sendMessage("[scarlet]Skip count must be positive");
+                Bundle.bundled(player, "commands.admin.waveskip.negative-count");
                 return;
             }
 
             for (int i = 0; i < count; i++) {
                 Vars.logic.runWave();
             }
+            Bundle.bundled(player, "commands.admin.waveskip.text", count);
         });
 
         commandManager.registerPlayer("spawn", "<unit> [count] [team]", "commands.admin.unit.description", Rank.admin, (args, player) -> {
